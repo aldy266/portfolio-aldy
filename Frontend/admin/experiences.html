@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Experiences</title>
+
+    <link rel="stylesheet" href="/Frontend/admin/css/experiences.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🚀 Admin</h2>
+            <span>Portfolio Panel</span>
+        </div>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="/dashboard">
+                        <span>🏠</span>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/profiles">
+                        <span>👤</span>
+                        Profil
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/skills">
+                        <span>💡</span>
+                        Skills
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/experiences" class="active">
+                        <span>💼</span>
+                        Experiences
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/projects">
+                        <span>📁</span>
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contacts">
+                        <span>📩</span>
+                        Kontak
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">
+                <span>🚪</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <header class="topbar">
+            <h1>Kelola Experiences</h1>
+            <p>Kelola data pengalaman kerja, organisasi, atau magang.</p>
+        </header>
+
+
+        <!-- FORM TAMBAH EXPERIENCE -->
+        <section class="form-card">
+
+            <h2>Tambah Experience</h2>
+
+            <form action="/experiences/tambah" method="POST">
+
+                <div class="form-group">
+                    <label>Posisi</label>
+
+                    <input
+                        type="text"
+                        name="posisi"
+                        placeholder="Contoh: Frontend Developer"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Perusahaan / Instansi</label>
+
+                    <input
+                        type="text"
+                        name="perusahaan"
+                        placeholder="Contoh: PT ABC Indonesia"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Durasi</label>
+
+                    <input
+                        type="text"
+                        name="durasi"
+                        placeholder="Contoh: Januari 2024 - Sekarang"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+
+                    <textarea
+                        name="deskripsi"
+                        rows="4"
+                        placeholder="Jelaskan pekerjaan atau pengalaman..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn-add">
+                    Simpan Experience
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- FORM EDIT EXPERIENCE -->
+        <section class="form-card" id="edit-form" style="display:none;">
+
+            <h2>Edit Experience</h2>
+
+            <form id="formEdit" method="POST">
+
+                <div class="form-group">
+                    <label>Posisi</label>
+
+                    <input
+                        type="text"
+                        id="edit_posisi"
+                        name="posisi"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Perusahaan / Instansi</label>
+
+                    <input
+                        type="text"
+                        id="edit_perusahaan"
+                        name="perusahaan"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Durasi</label>
+
+                    <input
+                        type="text"
+                        id="edit_durasi"
+                        name="durasi"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+
+                    <textarea
+                        id="edit_deskripsi"
+                        name="deskripsi"
+                        rows="4"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn-add">
+                    Update Experience
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- TABEL -->
+        <section class="table-card">
+
+            <div class="top-action">
+                <h2>💼 Data Experiences</h2>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Posisi</th>
+                        <th>Perusahaan</th>
+                        <th>Durasi</th>
+                        <th>Deskripsi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for experience in experiences %}
+
+                    <tr>
+
+                        <td>{{ experience[0] }}</td>
+                        <td>{{ experience[2] }}</td>
+                        <td>{{ experience[3] }}</td>
+                        <td>{{ experience[4] }}</td>
+                        <td>{{ experience[5] }}</td>
+
+                        <td class="action-buttons">
+
+                            <a href="#"
+                            class="btn-edit"
+                            onclick='editExperience(
+                                "{{ experience[0] }}",
+                                "{{ experience[2] }}",
+                                "{{ experience[3] }}",
+                                "{{ experience[4] }}",
+                                `{{ experience[5] }}`
+                            )'>
+                                Edit
+                            </a>
+
+                            <a href="/experiences/hapus/{{ experience[0] }}"
+                               class="btn-delete"
+                               onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                Hapus
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="/Frontend/admin/js/experiences.js"></script>
+
+</body>
+</html>

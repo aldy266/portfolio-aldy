@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <link rel="stylesheet" href="/Frontend/admin/css/dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🚀 Admin</h2>
+            <span>Portfolio Panel</span>
+        </div>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="/dashboard" class="active">
+                        <span>🏠</span>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/profiles">
+                        <span>👤</span>
+                        Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/skills">
+                        <span>💡</span>
+                        Skills
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/experiences">
+                        <span>💼</span>
+                        Experiences
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/projects">
+                        <span>📁</span>
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contacts">
+                        <span>📩</span>
+                        Contacts
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">
+                <span>🚪</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+
+        <header class="topbar">
+            <h1>Dashboard Admin</h1>
+            <p>Selamat datang di panel administrasi Portfolio.</p>
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>👤 Profile</h3>
+                <p>Kelola data profil utama portfolio.</p>
+                <a href="/profiles">Kelola</a>
+            </div>
+
+            <div class="card">
+                <h3>💡 Skills</h3>
+                <p>Kelola daftar kemampuan dan keahlian.</p>
+                <a href="/skills">Kelola</a>
+            </div>
+
+            <div class="card">
+                <h3>💼 Experiences</h3>
+                <p>Kelola riwayat pengalaman kerja.</p>
+                <a href="/experiences">Kelola</a>
+            </div>
+
+            <div class="card">
+                <h3>📁 Projects</h3>
+                <p>Kelola project yang pernah dibuat.</p>
+                <a href="/projects">Kelola</a>
+            </div>
+
+            <div class="card">
+                <h3>📩 Contacts</h3>
+                <p>Kelola pesan yang masuk dari pengunjung.</p>
+                <a href="/contacts">Kelola</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/Frontend/admin/js/dashboard.js"></script>
+
+</body>
+</html>

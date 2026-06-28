@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Skills</title>
+
+    <link rel="stylesheet" href="/Frontend/admin/css/skills.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🚀 Admin</h2>
+            <span>Portfolio Panel</span>
+        </div>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="/dashboard">
+                        <span>🏠</span>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/profiles">
+                        <span>👤</span>
+                        Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/skills" class="active">
+                        <span>💡</span>
+                        Skills
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/experiences">
+                        <span>💼</span>
+                        Experiences
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/projects">
+                        <span>📁</span>
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contacts">
+                        <span>📩</span>
+                        Contacts
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="logout">
+            <a href="/login">
+                <span>🚪</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="content">
+
+    <header class="topbar">
+        <h1>Kelola Skills</h1>
+        <p>Kelola daftar kemampuan yang ditampilkan pada portfolio.</p>
+    </header>
+
+    <!-- FORM TAMBAH SKILL -->
+    <section class="form-card">
+
+        <h2>Tambah Skill</h2>
+
+        <form action="/skills/tambah" method="POST">
+
+            <div class="form-group">
+
+                <label>Nama Skill</label>
+
+                <input
+                    type="text"
+                    name="nama_skill"
+                    placeholder="Contoh: Python"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-add">
+
+                Simpan Skill
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- FORM EDIT SKILL -->
+    <section
+        class="form-card"
+        id="editSkillCard"
+        style="display:none;">
+
+        <h2>Edit Skill</h2>
+
+        <form
+            id="editSkillForm"
+            method="POST">
+
+            <div class="form-group">
+
+                <label>Nama Skill</label>
+
+                <input
+                    type="text"
+                    id="edit_nama_skill"
+                    name="nama_skill"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-add">
+
+                Update Skill
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- TABEL SKILL -->
+    <section class="table-card">
+
+        <div class="top-action">
+
+            <h2>Data Skills</h2>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Skill</th>
+                    <th>Aksi</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% if skills %}
+
+                    {% for skill in skills %}
+
+                    <tr>
+
+                        <td>{{ skill[0] }}</td>
+                        <td>{{ skill[1] }}</td>
+
+                        <td class="action-buttons">
+
+                            <a href="#"
+                               class="btn-edit"
+                               onclick='editSkill(
+                                   "{{ skill[0] }}",
+                                   "{{ skill[1] }}"
+                               )'>
+                                Edit
+                            </a>
+
+                            <a href="/skills/hapus/{{ skill[0] }}"
+                               class="btn-delete"
+                               onclick="return confirm('Yakin ingin menghapus skill ini?')">
+                                Hapus
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="3"
+                            style="text-align:center;padding:30px;color:#64748b;">
+
+                            Data skill masih kosong.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+    <script src="/Frontend/admin/js/skills.js"></script>
+
+</body>
+</html>

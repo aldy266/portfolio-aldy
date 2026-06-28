@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Profile</title>
+
+    <link rel="stylesheet" href="/Frontend/admin/css/profiles.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🚀 Admin</h2>
+            <span>Portfolio Panel</span>
+        </div>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="/dashboard">
+                        <span>🏠</span>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/profiles" class="active">
+                        <span>👤</span>
+                        Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/skills">
+                        <span>💡</span>
+                        Skills
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/experiences">
+                        <span>💼</span>
+                        Experiences
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/projects">
+                        <span>📁</span>
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contacts">
+                        <span>📩</span>
+                        Contacts
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">
+                <span>🚪</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Content -->
+    <main class="content">
+
+        <header class="topbar">
+            <h1>Kelola Profile</h1>
+            <p>Kelola informasi profil portfolio Anda.</p>
+        </header>
+
+        <!-- FORM TAMBAH PROFILE -->
+        <section class="form-card">
+
+            <h2>Tambah Profile</h2>
+
+            <form action="/profiles/tambah" method="POST">
+
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input
+                        type="text"
+                        name="nama"
+                        placeholder="Masukkan Nama Lengkap"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Profesi</label>
+                    <input
+                        type="text"
+                        name="profesi"
+                        placeholder="Contoh: Full Stack Developer"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+
+                    <textarea
+                        name="bio"
+                        rows="4"
+                        placeholder="Ceritakan tentang diri Anda"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Masukkan Email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telepon</label>
+                    <input
+                        type="text"
+                        name="telepon"
+                        placeholder="Masukkan Nomor Telepon"
+                        required>
+                </div>
+
+                <button type="submit" class="btn-add">
+                    Simpan Profile
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- FORM EDIT PROFILE -->
+        <section
+            class="form-card"
+            id="editProfileCard"
+            style="display:none;">
+
+            <h2>Edit Profile</h2>
+
+            <form
+                id="editProfileForm"
+                method="POST">
+
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input
+                        type="text"
+                        name="nama"
+                        id="edit_nama"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Profesi</label>
+                    <input
+                        type="text"
+                        name="profesi"
+                        id="edit_profesi"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+
+                    <textarea
+                        name="bio"
+                        id="edit_bio"
+                        rows="4"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="edit_email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telepon</label>
+
+                    <input
+                        type="text"
+                        name="telepon"
+                        id="edit_telepon"
+                        required>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-add">
+
+                    Update Profile
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- TABEL PROFILE -->
+        <section class="table-card">
+
+            <div class="top-action">
+                <h2>👤 Data Profile</h2>
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Profesi</th>
+                        <th>Email</th>
+                        <th>Telepon</th>
+                        <th>Aksi</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if profiles %}
+
+                        {% for profile in profiles %}
+
+                        <tr>
+
+                            <td>{{ profile[0] }}</td>
+                            <td>{{ profile[1] }}</td>
+                            <td>{{ profile[2] }}</td>
+                            <td>{{ profile[4] }}</td>
+                            <td>{{ profile[5] }}</td>
+
+                            <td class="action-buttons">
+
+                                <a href="#"
+                                class="btn-edit"
+                                onclick='editProfile(
+                                    "{{ profile[0] }}",
+                                    "{{ profile[1] }}",
+                                    "{{ profile[2] }}",
+                                    `{{ profile[3] }}`,
+                                    "{{ profile[4] }}",
+                                    "{{ profile[5] }}"
+                                )'>
+                                    Edit
+                                </a>
+
+                                <a href="/profiles/hapus/{{ profile[0] }}"
+                                   class="btn-delete"
+                                   onclick="return confirm('Yakin ingin menghapus profile ini?')">
+                                    Hapus
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                style="text-align:center;padding:30px;color:#64748b;">
+
+                                Data profile masih kosong.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="/Frontend/admin/js/profiles.js"></script>
+
+</body>
+</html>

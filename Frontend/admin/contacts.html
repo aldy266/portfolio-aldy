@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kontak</title>
+
+    <link rel="stylesheet" href="/Frontend/admin/css/contacts.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🚀 Admin</h2>
+            <span>Portfolio Panel</span>
+        </div>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="/dashboard">
+                        <span>🏠</span>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/profiles">
+                        <span>👤</span>
+                        Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/skills">
+                        <span>💡</span>
+                        Skills
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/experiences">
+                        <span>💼</span>
+                        Experiences
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/projects">
+                        <span>📁</span>
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contacts" class="active">
+                        <span>📩</span>
+                        Contacts
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">
+                <span>🚪</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <header class="topbar">
+
+            <h1>Kelola Kontak</h1>
+
+            <p>
+                Daftar pesan yang dikirim oleh pengunjung website.
+            </p>
+
+        </header>
+
+        <section class="table-card">
+
+            <div class="top-action">
+
+                <h2>📩 Pesan Masuk</h2>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Subjek</th>
+                        <th>Pesan</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if contacts %}
+
+                    {% for contact in contacts %}
+
+                    <tr>
+
+                        <td>{{ contact[0] }}</td>
+                        <td>{{ contact[1] }}</td>
+                        <td>{{ contact[2] }}</td>
+                        <td>{{ contact[3] }}</td>
+                        <td>{{ contact[4] }}</td>
+                        <td>{{ contact[5] }}</td>
+
+                        <td class="action-buttons">
+
+                            <a
+                                href="/contacts/hapus/{{ contact[0] }}"
+                                class="btn-delete"
+                                onclick="return confirm('Yakin ingin menghapus pesan ini?')">
+
+                                Hapus
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7"
+                            style="text-align:center;padding:30px;color:#64748b;">
+
+                            Belum ada pesan yang masuk.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="/Frontend/admin/js/contacts.js"></script>
+
+</body>
+</html>

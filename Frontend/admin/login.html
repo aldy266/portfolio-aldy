@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Admin</title>
+
+    <link rel="stylesheet" href="/Frontend/admin/css/login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <form action="/login" method="POST" class="login-box">
+
+        <h1>Login Admin</h1>
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+
+        <div class="password-box">
+            <input type="password" name="password" id="password" required>
+            <span class="toggle" id="togglePassword"></span>
+        </div>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+</div>
+
+<script src="/Frontend/admin/js/login.js"></script>
+
+</body>
+</html>

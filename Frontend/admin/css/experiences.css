@@ -1,0 +1,441 @@
+/* =======================
+   RESET
+======================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#eef4ff);
+}
+
+/* =======================
+   SIDEBAR
+======================= */
+
+.sidebar{
+    width:280px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(15px);
+
+    padding:30px 20px;
+
+    border-right:1px solid rgba(255,255,255,.5);
+
+    box-shadow:0 10px 40px rgba(15,23,42,.05);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.logo h2{
+    font-size:30px;
+    font-weight:800;
+    color:#0f172a;
+}
+
+.logo span{
+    color:#64748b;
+    font-size:14px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+}
+
+.sidebar ul li a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    text-decoration:none;
+
+    padding:16px 20px;
+
+    color:#64748b;
+
+    border-radius:16px;
+
+    transition:.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#eff6ff;
+    color:#2563eb;
+
+    transform:translateX(8px);
+}
+
+.sidebar ul li a.active{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:#fff;
+
+    box-shadow:0 10px 25px rgba(37,99,235,.25);
+}
+
+/* =======================
+   LOGOUT
+======================= */
+
+.logout{
+    margin-top:40px;
+}
+
+.logout a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    padding:16px 20px;
+
+    text-decoration:none;
+
+    border-radius:16px;
+
+    background:#fee2e2;
+    color:#dc2626;
+
+    transition:.3s;
+}
+
+.logout a:hover{
+    background:#dc2626;
+    color:#fff;
+}
+
+/* =======================
+   CONTENT
+======================= */
+
+.content{
+    margin-left:280px;
+    width:calc(100% - 280px);
+    padding:40px;
+}
+
+/* =======================
+   TOPBAR
+======================= */
+
+.topbar{
+    background:#fff;
+
+    padding:30px 35px;
+
+    border-radius:24px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 8px 32px rgba(15,23,42,.05);
+}
+
+.topbar h1{
+    color:#0f172a;
+    margin-bottom:8px;
+}
+
+.topbar p{
+    color:#64748b;
+}
+
+/* =======================
+   TABLE CARD
+======================= */
+
+.table-card{
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    box-shadow:0 8px 32px rgba(15,23,42,.05);
+}
+
+/* =======================
+   TOP ACTION
+======================= */
+
+.top-action{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.top-action h2{
+    color:#0f172a;
+}
+
+/* =======================
+   BUTTON TAMBAH
+======================= */
+
+.btn-add{
+    text-decoration:none;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:#fff;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-add:hover{
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 20px rgba(37,99,235,.25);
+}
+
+/* =======================
+   TABLE
+======================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:#fff;
+}
+
+th{
+    padding:18px;
+    text-align:left;
+}
+
+td{
+    padding:18px;
+    color:#475569;
+
+    border-bottom:1px solid #e2e8f0;
+}
+
+tbody tr{
+    transition:.3s;
+}
+
+tbody tr:hover{
+    background:#f8fafc;
+}
+
+/* =======================
+   ACTION BUTTONS
+======================= */
+
+.action-buttons{
+    display:flex;
+    gap:10px;
+}
+
+/* Edit */
+
+.btn-edit{
+    text-decoration:none;
+
+    background:#dbeafe;
+    color:#2563eb;
+
+    padding:8px 16px;
+
+    border-radius:10px;
+
+    font-size:13px;
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-edit:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* Delete */
+
+.btn-delete{
+    text-decoration:none;
+
+    background:#fee2e2;
+    color:#dc2626;
+
+    padding:8px 16px;
+
+    border-radius:10px;
+
+    font-size:13px;
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-delete:hover{
+    background:#dc2626;
+    color:#fff;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+
+@media(max-width:768px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .content{
+        margin-left:0;
+        width:100%;
+        padding:20px;
+    }
+
+    .top-action{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .table-card{
+        overflow-x:auto;
+    }
+
+}
+
+/* =================================
+   FORM TAMBAH EXPERIENCE
+================================= */
+
+.form-card{
+    background:#ffffff;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.form-card h2{
+    color:#0f172a;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid #dbeafe;
+    border-radius:12px;
+    outline:none;
+    font-size:14px;
+    transition:.3s;
+    background:#f8fafc;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#2563eb;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,.1);
+}
+
+.form-group textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+.btn-add{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:#fff;
+    border:none;
+    padding:14px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-add:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(37,99,235,.25);
+}
+
+/* =================================
+   BUTTON EDIT DAN DELETE
+================================= */
+
+.btn-edit{
+    text-decoration:none;
+    background:#eff6ff;
+    color:#2563eb;
+    padding:8px 14px;
+    border-radius:8px;
+    margin-right:8px;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-edit:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+.btn-delete{
+    text-decoration:none;
+    background:#fee2e2;
+    color:#dc2626;
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-delete:hover{
+    background:#dc2626;
+    color:#fff;
+}

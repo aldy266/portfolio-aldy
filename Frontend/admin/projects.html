@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Projects</title>
+
+    <link rel="stylesheet" href="/Frontend/admin/css/projects.css">
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>🚀 Admin</h2>
+        <span>Portfolio Panel</span>
+    </div>
+
+    <nav>
+
+        <ul>
+
+            <li><a href="/dashboard">🏠 Dashboard</a></li>
+            <li><a href="/profiles">👤 Profile</a></li>
+            <li><a href="/skills">💡 Skills</a></li>
+            <li><a href="/experiences">💼 Experiences</a></li>
+            <li><a href="/projects" class="active">📁 Projects</a></li>
+            <li><a href="/contacts">📩 Contacts</a></li>
+
+        </ul>
+
+    </nav>
+
+    <div class="logout">
+        <a href="/logout">🚪 Logout</a>
+    </div>
+
+</aside>
+
+
+<!-- ================= CONTENT ================= -->
+
+<main class="content">
+
+    <header class="topbar">
+
+        <h1>Kelola Projects</h1>
+        <p>Kelola project portfolio.</p>
+
+    </header>
+
+    <!-- ================= FORM TAMBAH ================= -->
+
+    <section class="form-card">
+
+        <h2>Tambah Project</h2>
+
+        <form
+            action="/projects/tambah"
+            method="POST"
+            enctype="multipart/form-data">
+            <div class="form-group">
+
+                <label>Nama Project</label>
+
+                <input
+                    type="text"
+                    name="nama_project"
+                    placeholder="Contoh : Website Portfolio"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Deskripsi</label>
+
+                <textarea
+                    name="deskripsi"
+                    rows="4"
+                    placeholder="Deskripsi project..."
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Link Project</label>
+
+                <input
+                    type="text"
+                    name="link_project"
+                    placeholder="https://github.com/..."
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Gambar Project</label>
+
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-add">
+
+                Simpan Project
+
+            </button>
+
+        </form>
+
+    </section>
+
+        <!-- ================= FORM EDIT ================= -->
+
+    <section
+        class="form-card"
+        id="editProjectCard"
+        style="display:none;">
+
+        <h2>Edit Project</h2>
+
+        <form
+            id="editProjectForm"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <div class="form-group">
+
+                <label>Nama Project</label>
+
+                <input
+                    type="text"
+                    id="edit_nama_project"
+                    name="nama_project"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Deskripsi</label>
+
+                <textarea
+                    id="edit_deskripsi"
+                    name="deskripsi"
+                    rows="4"
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Link Project</label>
+
+                <input
+                    type="text"
+                    id="edit_link_project"
+                    name="link_project"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Ganti Gambar</label>
+
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*">
+
+                <small>
+                    Kosongkan jika tidak ingin mengganti gambar.
+                </small>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-add">
+
+                Update Project
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ================= TABEL ================= -->
+
+    <section class="table-card">
+
+        <div class="top-action">
+
+            <h2>Data Projects</h2>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Gambar</th>
+                    <th>Nama Project</th>
+                    <th>Deskripsi</th>
+                    <th>Link</th>
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% if projects %}
+
+                    {% for project in projects %}
+
+                    <tr>
+
+                        <td>{{ project[0] }}</td>
+
+                        <td>
+
+                            {% if project[4] %}
+
+                                <img
+                                    src="{{ project[4] }}"
+                                    width="100"
+                                    style="border-radius:10px;">
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ project[1] }}</td>
+
+                        <td>{{ project[2] }}</td>
+
+                        <td>
+
+                            <a
+                                href="{{ project[3] }}"
+                                target="_blank"
+                                class="btn-view">
+
+                                Lihat
+
+                            </a>
+
+                        </td>
+
+                        <td class="action-buttons">
+
+                            <a
+                                href="#"
+                                class="btn-edit"
+
+                                onclick='editProject(
+
+                                "{{ project[0] }}",
+
+                                "{{ project[1] }}",
+
+                                `{{ project[2] }}`,
+
+                                "{{ project[3] }}"
+
+                                )'>
+
+                                Edit
+
+                            </a>
+
+                            <a
+                                href="/projects/hapus/{{ project[0] }}"
+                                class="btn-delete"
+                                onclick="return confirm('Yakin ingin menghapus project ini?')">
+
+                                Hapus
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            style="text-align:center;padding:30px;">
+
+                            Data project masih kosong.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<script src="/Frontend/admin/js/projects.js"></script>
+
+</body>
+</html>
